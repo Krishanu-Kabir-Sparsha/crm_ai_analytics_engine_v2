@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- AI Category -->
+        <record model="ir.module.category" id="module_category_ai_analytics">
+            <field name="name">AI Analytics</field>
+            <field name="description">Access rights for AI Analytics module</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Access Groups -->
+        <record id="group_ai_analytics_user" model="res.groups">
+            <field name="name">CRM User (AI Read)</field>
+            <field name="category_id" ref="module_category_ai_analytics"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Can view AI Analytics Dashboards and Scores.</field>
+        </record>
+
+        <record id="group_ai_analytics_manager" model="res.groups">
+            <field name="name">CRM Manager (AI Run)</field>
+            <field name="category_id" ref="module_category_ai_analytics"/>
+            <field name="implied_ids" eval="[(4, ref('crm_ai_analytics_engine_v2.group_ai_analytics_user'))]"/>
+            <field name="comment">Can trigger AI pipeline runs manually.</field>
+        </record>
+
+        <record id="group_ai_analytics_admin" model="res.groups">
+            <field name="name">AI Administrator</field>
+            <field name="category_id" ref="module_category_ai_analytics"/>
+            <field name="implied_ids" eval="[(4, ref('crm_ai_analytics_engine_v2.group_ai_analytics_manager'))]"/>
+            <field name="comment">Can modify model registries, train models, and manage configuration.</field>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+    </data>
+</odoo>

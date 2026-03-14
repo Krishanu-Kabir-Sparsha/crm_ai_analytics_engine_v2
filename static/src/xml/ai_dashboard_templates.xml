@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="crm_ai_analytics_engine_v2.AiDashboard">
+        <div class="o_ai_dashboard">
+
+            <!-- ═══ Body ═══ -->
+            <div class="container-fluid ai_body">
+
+                <!-- KPI Row -->
+                <div class="row ai_kpi_row">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="ai_kpi ai_kpi_indigo">
+                            <div class="ai_kpi_icon"><i class="fa fa-users"></i></div>
+                            <div class="ai_kpi_data">
+                                <span class="ai_kpi_label">Total Leads</span>
+                                <span class="ai_kpi_val" id="stat_total_leads">--</span>
+                                <span class="ai_kpi_sub" id="stat_leads_sub">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="ai_kpi ai_kpi_emerald">
+                            <div class="ai_kpi_icon"><i class="fa fa-dollar"></i></div>
+                            <div class="ai_kpi_data">
+                                <span class="ai_kpi_label">Pipeline Value</span>
+                                <span class="ai_kpi_val" id="stat_pipeline">--</span>
+                                <span class="ai_kpi_sub" id="stat_pipeline_sub">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="ai_kpi ai_kpi_sky">
+                            <div class="ai_kpi_icon"><i class="fa fa-bullseye"></i></div>
+                            <div class="ai_kpi_data">
+                                <span class="ai_kpi_label">Avg Conversion</span>
+                                <span class="ai_kpi_val" id="stat_conversion">--</span>
+                                <span class="ai_kpi_sub" id="stat_conversion_sub">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="ai_kpi ai_kpi_rose">
+                            <div class="ai_kpi_icon"><i class="fa fa-exclamation-triangle"></i></div>
+                            <div class="ai_kpi_data">
+                                <span class="ai_kpi_label">High-Risk Leads</span>
+                                <span class="ai_kpi_val" id="stat_risk">--</span>
+                                <span class="ai_kpi_sub" id="stat_risk_sub">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 1: Quality + Funnel -->
+                <div class="row">
+                    <div class="col-xl-5 col-lg-6">
+                        <div class="ai_card">
+                            <div class="ai_card_hdr">
+                                <div class="ai_card_title"><i class="fa fa-pie-chart"></i> Lead Quality Distribution</div>
+                                <span class="ai_algo">K-Means</span>
+                            </div>
+                            <div id="chart_lead_quality" class="ai_chart"></div>
+                        </div>
+                    </div>
+                    <div class="col-xl-7 col-lg-6">
+                        <div class="ai_card">
+                            <div class="ai_card_hdr">
+                                <div class="ai_card_title"><i class="fa fa-filter"></i> Conversion Funnel</div>
+                                <span class="ai_algo">Gradient Boosting</span>
+                            </div>
+                            <div id="chart_conversion_funnel" class="ai_chart"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Risk + Score -->
+                <div class="row">
+                    <div class="col-xl-7 col-lg-6">
+                        <div class="ai_card">
+                            <div class="ai_card_hdr">
+                                <div class="ai_card_title"><i class="fa fa-shield"></i> Pipeline Risk Monitor</div>
+                                <span class="ai_algo">Random Forest</span>
+                            </div>
+                            <div id="chart_pipeline_risk" class="ai_chart"></div>
+                        </div>
+                    </div>
+                    <div class="col-xl-5 col-lg-6">
+                        <div class="ai_card">
+                            <div class="ai_card_hdr">
+                                <div class="ai_card_title"><i class="fa fa-bar-chart"></i> Lead Score Distribution</div>
+                                <span class="ai_algo">AI Scoring</span>
+                            </div>
+                            <div id="chart_lead_scores" class="ai_chart"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Revenue (full) -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="ai_card ai_card_accent">
+                            <div class="ai_card_hdr">
+                                <div class="ai_card_title"><i class="fa fa-area-chart"></i> Revenue &amp; Pipeline Overview</div>
+                                <span class="ai_algo">Time Series</span>
+                            </div>
+                            <div id="chart_revenue_forecast" class="ai_chart ai_chart_lg"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 4: Model Health + Top Leads -->
+                <div class="row">
+                    <div class="col-xl-5 col-lg-6">
+                        <div class="ai_card">
+                            <div class="ai_card_hdr">
+                                <div class="ai_card_title"><i class="fa fa-heartbeat"></i> Model Health</div>
+                            </div>
+                            <div id="model_health_list" class="ai_health_wrap">
+                                <!-- filled by JS or static fallback -->
+                                <div class="ai_health_row">
+                                    <div class="ai_health_left"><span class="ai_dot ai_dot_idle"></span> Lead Clustering (K-Means)</div>
+                                    <div class="ai_health_right"><span class="ai_health_acc">--</span><span class="ai_pill ai_pill_idle">Idle</span></div>
+                                </div>
+                                <div class="ai_health_row">
+                                    <div class="ai_health_left"><span class="ai_dot ai_dot_idle"></span> Conversion Prediction (GBM)</div>
+                                    <div class="ai_health_right"><span class="ai_health_acc">--</span><span class="ai_pill ai_pill_idle">Idle</span></div>
+                                </div>
+                                <div class="ai_health_row">
+                                    <div class="ai_health_left"><span class="ai_dot ai_dot_idle"></span> Pipeline Risk (Random Forest)</div>
+                                    <div class="ai_health_right"><span class="ai_health_acc">--</span><span class="ai_pill ai_pill_idle">Idle</span></div>
+                                </div>
+                                <div class="ai_health_row">
+                                    <div class="ai_health_left"><span class="ai_dot ai_dot_idle"></span> Revenue Forecast (ARIMA)</div>
+                                    <div class="ai_health_right"><span class="ai_health_acc">--</span><span class="ai_pill ai_pill_idle">Idle</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-7 col-lg-6">
+                        <div class="ai_card">
+                            <div class="ai_card_hdr">
+                                <div class="ai_card_title"><i class="fa fa-list-ol"></i> Top Leads</div>
+                            </div>
+                            <div class="ai_tbl_wrap">
+                                <table class="ai_tbl">
+                                    <thead>
+                                        <tr>
+                                            <th>Lead</th>
+                                            <th>Stage</th>
+                                            <th>Risk</th>
+                                            <th>Revenue</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="top_leads_body">
+                                        <tr><td colspan="4" class="ai_empty_row"><i class="fa fa-spinner fa-spin"></i> Loading...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </t>
+
+</templates>

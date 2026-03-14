@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Top Level Menu -->
+        <menuitem id="crm_ai_analytics_menu_root"
+                  name="AI Analytics"
+                  parent="crm.crm_menu_root"
+                  sequence="20"
+                  groups="crm_ai_analytics_engine_v2.group_ai_analytics_user"/>
+
+        <!-- Submenus -->
+        <menuitem id="crm_ai_dashboard_menu"
+                  name="AI Dashboard"
+                  parent="crm_ai_analytics_menu_root"
+                  action="action_crm_ai_analytics_dashboard"
+                  sequence="10"/>
+
+        <!-- The Lead Intelligence menu assumes the existing CRM Leads action, just filtered or re-pivoted -->
+        <menuitem id="crm_ai_lead_intelligence_menu"
+                  name="Lead Intelligence"
+                  parent="crm_ai_analytics_menu_root"
+                  action="crm.crm_lead_all_leads"
+                  sequence="20"/>
+
+        <menuitem id="crm_ai_risk_monitor_menu"
+                  name="Pipeline Risk Monitor"
+                  parent="crm_ai_analytics_menu_root"
+                  action="crm.crm_lead_all_leads"
+                  sequence="30"/>
+                  
+        <menuitem id="crm_ai_model_registry_menu"
+                  name="Model Registry"
+                  parent="crm_ai_analytics_menu_root"
+                  action="action_ai_model_registry"
+                  sequence="40"
+                  groups="crm_ai_analytics_engine_v2.group_ai_analytics_admin"/>
+                  
+        <menuitem id="crm_ai_data_pipeline_menu"
+                  name="Data Pipelines"
+                  parent="crm_ai_analytics_menu_root"
+                  action="action_ai_data_pipeline"
+                  sequence="50"
+                  groups="crm_ai_analytics_engine_v2.group_ai_analytics_admin"/>
+    </data>
+</odoo>

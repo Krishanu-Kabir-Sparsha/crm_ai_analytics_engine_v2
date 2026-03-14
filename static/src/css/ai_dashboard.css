@@ -1,0 +1,228 @@
+/* ═══════════════════════════════════════════════════════════
+   AI Analytics Dashboard  –  Odoo 18 CRM
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── tokens ── */
+.o_ai_dashboard {
+    --c-indigo: #6366f1;  --c-indigo-d: #4f46e5;
+    --c-emerald: #10b981; --c-emerald-d: #059669;
+    --c-sky: #0ea5e9;     --c-sky-d: #0284c7;
+    --c-amber: #f59e0b;   --c-amber-d: #d97706;
+    --c-rose: #f43f5e;    --c-rose-d: #e11d48;
+    --c-violet: #8b5cf6;
+    --c-pink: #ec4899;
+    --c-slate: #64748b;   --c-slate-l: #cbd5e1;
+    --c-txt: #0f172a;     --c-muted: #94a3b8;
+    --c-bg: #f1f5f9;      --c-card: #ffffff;
+    --c-bdr: #e2e8f0;
+    --radius:  14px;
+    --radius-s: 10px;
+    --shadow:    0 1px 3px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.03);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
+    --ease: cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Odoo integration: ensure full layout ── */
+.o_action.o_ai_dashboard_action {
+    overflow: auto !important;
+    height: 100% !important;
+}
+.o_ai_dashboard_action > .o_control_panel {
+    display: none !important;
+}
+
+/* ── Embedded in HRMS / any SPA wrapper ── */
+.ai_embed_scroll {
+    overflow: auto !important;
+}
+
+/* ── root ── */
+.o_ai_dashboard {
+    width: 100%;
+    background: var(--c-bg);
+    font-family: 'Inter','Segoe UI',-apple-system,sans-serif;
+}
+
+/* ╔════════════════════════════════════════╗
+   ║  KPI CARDS                            ║
+   ╚════════════════════════════════════════╝ */
+.o_ai_dashboard .ai_body { padding:22px 22px 32px; max-width:1600px; margin:0 auto; }
+.o_ai_dashboard .ai_kpi_row { margin-bottom:20px; }
+
+.o_ai_dashboard .ai_kpi {
+    background:var(--c-card);border-radius:var(--radius);
+    padding:18px 20px;display:flex;align-items:center;gap:16px;
+    box-shadow:var(--shadow);border:1px solid var(--c-bdr);
+    transition:all .3s var(--ease);margin-bottom:14px;
+    position:relative;overflow:hidden;
+}
+.o_ai_dashboard .ai_kpi::before {
+    content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:4px 0 0 4px;
+}
+.o_ai_dashboard .ai_kpi_indigo::before  { background:var(--c-indigo); }
+.o_ai_dashboard .ai_kpi_emerald::before { background:var(--c-emerald); }
+.o_ai_dashboard .ai_kpi_sky::before     { background:var(--c-sky); }
+.o_ai_dashboard .ai_kpi_rose::before    { background:var(--c-rose); }
+
+.o_ai_dashboard .ai_kpi:hover {
+    box-shadow:var(--shadow-lg);transform:translateY(-2px);
+}
+
+.o_ai_dashboard .ai_kpi_icon {
+    width:48px;height:48px;border-radius:var(--radius-s);
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;flex-shrink:0;
+}
+.o_ai_dashboard .ai_kpi_indigo .ai_kpi_icon  { background:rgba(99,102,241,.1);color:var(--c-indigo); }
+.o_ai_dashboard .ai_kpi_emerald .ai_kpi_icon { background:rgba(16,185,129,.1);color:var(--c-emerald); }
+.o_ai_dashboard .ai_kpi_sky .ai_kpi_icon     { background:rgba(14,165,233,.1);color:var(--c-sky); }
+.o_ai_dashboard .ai_kpi_rose .ai_kpi_icon    { background:rgba(244,63,94,.1);color:var(--c-rose); }
+
+.o_ai_dashboard .ai_kpi_data { display:flex;flex-direction:column;min-width:0; }
+
+.o_ai_dashboard .ai_kpi_label {
+    font-size:11px;font-weight:600;color:var(--c-muted);
+    text-transform:uppercase;letter-spacing:.5px;
+}
+.o_ai_dashboard .ai_kpi_val {
+    font-size:26px;font-weight:700;color:var(--c-txt);line-height:1.2;letter-spacing:-.5px;
+}
+.o_ai_dashboard .ai_kpi_sub {
+    font-size:11px;color:var(--c-muted);margin-top:1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* ╔════════════════════════════════════════╗
+   ║  CARDS                                ║
+   ╚════════════════════════════════════════╝ */
+.o_ai_dashboard .ai_card {
+    background:var(--c-card);border-radius:var(--radius);
+    box-shadow:var(--shadow);border:1px solid var(--c-bdr);
+    padding:18px 20px;margin-bottom:20px;
+    display:flex;flex-direction:column;
+    transition:box-shadow .3s var(--ease);
+}
+.o_ai_dashboard .ai_card:hover { box-shadow:var(--shadow-lg); }
+.o_ai_dashboard .ai_card_accent { border-top:3px solid var(--c-indigo); }
+
+.o_ai_dashboard .ai_card_hdr {
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--c-bdr);
+}
+.o_ai_dashboard .ai_card_title {
+    display:flex;align-items:center;gap:8px;
+    font-size:14px;font-weight:600;color:var(--c-txt);
+}
+.o_ai_dashboard .ai_card_title i { color:var(--c-indigo);font-size:15px; }
+
+.o_ai_dashboard .ai_algo {
+    background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(139,92,246,.08));
+    color:var(--c-indigo);padding:3px 9px;border-radius:6px;
+    font-size:10px;font-weight:600;letter-spacing:.3px;white-space:nowrap;
+}
+
+/* ╔════════════════════════════════════════╗
+   ║  CHARTS                               ║
+   ╚════════════════════════════════════════╝ */
+.o_ai_dashboard .ai_chart    { flex:1;width:100%;min-height:290px; }
+.o_ai_dashboard .ai_chart_lg { min-height:360px; }
+
+/* empty-chart placeholder */
+.o_ai_dashboard .ai_empty_chart {
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-height:260px;gap:8px;color:var(--c-muted);text-align:center;
+}
+.o_ai_dashboard .ai_empty_chart i {
+    font-size:36px;color:var(--c-slate-l);margin-bottom:4px;
+}
+.o_ai_dashboard .ai_empty_chart span { font-size:14px;font-weight:500;color:var(--c-slate); }
+.o_ai_dashboard .ai_empty_chart small { font-size:12px; }
+
+/* ╔════════════════════════════════════════╗
+   ║  MODEL HEALTH                         ║
+   ╚════════════════════════════════════════╝ */
+.o_ai_dashboard .ai_health_wrap { display:flex;flex-direction:column;gap:10px; }
+
+.o_ai_dashboard .ai_health_row {
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 14px;background:var(--c-bg);border-radius:var(--radius-s);
+    border:1px solid transparent;transition:all .25s var(--ease);
+}
+.o_ai_dashboard .ai_health_row:hover { border-color:var(--c-bdr);background:#fff; }
+
+.o_ai_dashboard .ai_health_left {
+    display:flex;align-items:center;gap:10px;
+    font-size:13px;font-weight:500;color:var(--c-txt);
+}
+.o_ai_dashboard .ai_health_right { display:flex;align-items:center;gap:10px; }
+
+.o_ai_dashboard .ai_health_acc {
+    font-size:13px;font-weight:600;color:var(--c-indigo);
+}
+
+/* dots */
+.o_ai_dashboard .ai_dot {
+    width:8px;height:8px;border-radius:50%;flex-shrink:0;
+}
+.o_ai_dashboard .ai_dot_ok   { background:var(--c-emerald);box-shadow:0 0 0 3px rgba(16,185,129,.2); }
+.o_ai_dashboard .ai_dot_idle { background:var(--c-slate-l);box-shadow:0 0 0 3px rgba(100,116,139,.12); }
+.o_ai_dashboard .ai_dot_err  { background:var(--c-rose);box-shadow:0 0 0 3px rgba(244,63,94,.2); }
+
+/* pills */
+.o_ai_dashboard .ai_pill {
+    display:inline-block;padding:2px 9px;border-radius:10px;
+    font-size:11px;font-weight:600;white-space:nowrap;
+}
+.o_ai_dashboard .ai_pill_ok       { background:rgba(16,185,129,.1);color:var(--c-emerald-d); }
+.o_ai_dashboard .ai_pill_idle     { background:rgba(100,116,139,.1);color:var(--c-slate); }
+.o_ai_dashboard .ai_pill_critical { background:rgba(244,63,94,.12);color:var(--c-rose-d); }
+.o_ai_dashboard .ai_pill_high     { background:rgba(245,158,11,.12);color:var(--c-amber-d); }
+.o_ai_dashboard .ai_pill_medium   { background:rgba(14,165,233,.1);color:var(--c-sky-d); }
+
+/* ╔════════════════════════════════════════╗
+   ║  TABLE                                ║
+   ╚════════════════════════════════════════╝ */
+.o_ai_dashboard .ai_tbl_wrap { overflow-x:auto; }
+
+.o_ai_dashboard .ai_tbl {
+    width:100%;border-collapse:separate;border-spacing:0;
+}
+.o_ai_dashboard .ai_tbl thead th {
+    font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
+    color:var(--c-muted);padding:8px 10px;border-bottom:2px solid var(--c-bdr);
+}
+.o_ai_dashboard .ai_tbl tbody td {
+    padding:10px 10px;font-size:13px;color:var(--c-txt);
+    border-bottom:1px solid var(--c-bdr);vertical-align:middle;
+}
+.o_ai_dashboard .ai_tbl tbody tr:last-child td { border-bottom:none; }
+.o_ai_dashboard .ai_tbl tbody tr:hover { background:var(--c-bg); }
+
+.o_ai_dashboard .ai_td_name {
+    font-weight:500;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.o_ai_dashboard .ai_td_rev { font-weight:600;color:var(--c-emerald-d); }
+
+.o_ai_dashboard .ai_empty_row {
+    text-align:center;color:var(--c-muted);padding:20px 10px !important;
+    font-size:13px;
+}
+.o_ai_dashboard .ai_empty_row i { margin-right:6px; }
+
+/* ╔════════════════════════════════════════╗
+   ║  RESPONSIVE                           ║
+   ╚════════════════════════════════════════╝ */
+@media (max-width:992px) {
+    .o_ai_dashboard .ai_hdr_inner { flex-direction:column;gap:14px;text-align:center; }
+    .o_ai_dashboard .ai_hdr_left  { flex-direction:column; }
+    .o_ai_dashboard .ai_body      { padding:14px; }
+}
+@media (max-width:576px) {
+    .o_ai_dashboard .ai_kpi { padding:14px; }
+    .o_ai_dashboard .ai_kpi_val { font-size:20px; }
+}
+
+@media print {
+    .o_ai_dashboard .ai_btn_refresh,
+    .o_ai_dashboard .ai_live { display:none; }
+}

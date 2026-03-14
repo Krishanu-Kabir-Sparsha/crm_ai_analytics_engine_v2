@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Daily Feature Generation & Lead Clustering -->
+        <record id="ir_cron_ai_lead_clustering" model="ir.cron">
+            <field name="name">AI: Daily Feature Generation and Lead Clustering</field>
+            <field name="model_id" ref="model_ai_lead_clustering"/>
+            <field name="state">code</field>
+            <field name="code">model.run_clustering()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Daily Conversion Prediction -->
+        <record id="ir_cron_ai_conversion_prediction" model="ir.cron">
+            <field name="name">AI: Daily Conversion Prediction</field>
+            <field name="model_id" ref="model_ai_conversion_prediction"/>
+            <field name="state">code</field>
+            <field name="code">model.run_prediction()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Daily Pipeline Risk Analysis -->
+        <record id="ir_cron_ai_pipeline_risk_analysis" model="ir.cron">
+            <field name="name">AI: Daily Pipeline Risk Analysis</field>
+            <field name="model_id" ref="model_ai_pipeline_risk_model"/>
+            <field name="state">code</field>
+            <field name="code">model.run_risk_analysis()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Weekly Revenue Forecast -->
+        <record id="ir_cron_ai_revenue_forecast" model="ir.cron">
+            <field name="name">AI: Weekly Revenue Forecast</field>
+            <field name="model_id" ref="model_ai_revenue_forecast"/>
+            <field name="state">code</field>
+            <field name="code">model.run_forecast()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

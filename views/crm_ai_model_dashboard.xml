@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- AI Pipeline Risk Model Forms/Trees -->
+        <record id="view_ai_model_registry_form" model="ir.ui.view">
+            <field name="name">ai.model.registry.form</field>
+            <field name="model">ai.model.registry</field>
+            <field name="arch" type="xml">
+                <form string="AI Model Registry">
+                    <sheet>
+                        <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active" />
+                        <group>
+                            <group>
+                                <field name="model_name"/>
+                                <field name="model_type"/>
+                                <field name="model_version"/>
+                                <field name="active" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="training_date"/>
+                                <field name="training_dataset_size"/>
+                                <field name="model_accuracy"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Technical Details">
+                                <group>
+                                    <field name="model_file_path"/>
+                                    <field name="notes"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_ai_model_registry_tree" model="ir.ui.view">
+            <field name="name">ai.model.registry.tree</field>
+            <field name="model">ai.model.registry</field>
+            <field name="arch" type="xml">
+                <list string="AI Models">
+                    <field name="model_name"/>
+                    <field name="model_type"/>
+                    <field name="model_version"/>
+                    <field name="training_date"/>
+                    <field name="model_accuracy"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_ai_model_registry" model="ir.actions.act_window">
+            <field name="name">Model Registry</field>
+            <field name="res_model">ai.model.registry</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Register a new AI Model.
+              </p><p>
+                Track machine learning models deployed in the system.
+              </p>
+            </field>
+        </record>
+
+        <!-- AI Data Pipeline Views -->
+        <record id="view_ai_data_pipeline_tree" model="ir.ui.view">
+            <field name="name">ai.data.pipeline.tree</field>
+            <field name="model">ai.data.pipeline</field>
+            <field name="arch" type="xml">
+                <list string="Data Pipelines">
+                    <field name="name"/>
+                    <field name="last_run"/>
+                    <field name="status" widget="badge"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_ai_data_pipeline_form" model="ir.ui.view">
+            <field name="name">ai.data.pipeline.form</field>
+            <field name="model">ai.data.pipeline</field>
+            <field name="arch" type="xml">
+                <form string="Data Pipeline">
+                    <header>
+                        <button name="run_pipeline" string="Run Pipeline" type="object" class="oe_highlight"/>
+                        <field name="status" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="last_run"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ai_data_pipeline" model="ir.actions.act_window">
+            <field name="name">Data Pipelines</field>
+            <field name="res_model">ai.data.pipeline</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

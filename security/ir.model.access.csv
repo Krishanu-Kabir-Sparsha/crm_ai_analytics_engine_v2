@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_model_registry_user,ai.model.registry.user,model_ai_model_registry,group_ai_analytics_user,1,0,0,0
+access_ai_model_registry_admin,ai.model.registry.admin,model_ai_model_registry,group_ai_analytics_admin,1,1,1,1
+access_ai_data_pipeline_user,ai.data.pipeline.user,model_ai_data_pipeline,group_ai_analytics_user,1,0,0,0
+access_ai_data_pipeline_manager,ai.data.pipeline.manager,model_ai_data_pipeline,group_ai_analytics_manager,1,1,0,0
+access_ai_data_pipeline_admin,ai.data.pipeline.admin,model_ai_data_pipeline,group_ai_analytics_admin,1,1,1,1
+access_crm_lead_feature_vector_user,crm.lead.feature.vector.user,model_crm_lead_feature_vector,group_ai_analytics_user,1,0,0,0
+access_crm_lead_feature_vector_admin,crm.lead.feature.vector.admin,model_crm_lead_feature_vector,group_ai_analytics_admin,1,1,1,1
